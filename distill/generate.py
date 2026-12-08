@@ -1,6 +1,6 @@
 """Ask the teacher (Qwen via Ollama) to write one poem per task.
 
-Requests are spread over several Ollama servers (one per GPU). Results are appended as they arrive,
+Requests are spread over several Ollama servers. Results are appended as they arrive,
 so an interrupted run can be restarted: tasks whose id is already in the output file are skipped.
 
 Usage (conda env nectar):

@@ -57,7 +57,7 @@ The phrasing is re-drawn every time a poem is read, so each epoch pairs the same
 
 ### 3. Data generation and filtering
 
-The teacher is `qwen3.8:27b` (thinking off), served by Ollama on 8 × RTX A6000. It wrote all 54,204 poems in about 8.5 hours with 0 errors.
+The teacher is `qwen3.8:27b` (thinking off), served by Ollama. It wrote all 54,204 poems in about 8.5 hours with 0 errors.
 
 A poem is dropped by rule-based filters (`train/filter_data.py`) if it:
 
@@ -77,7 +77,7 @@ A poem is dropped by rule-based filters (`train/filter_data.py`) if it:
 | Signal | — | Cross-entropy on the poem (prompt masked) | Reward relative to the other poems in its group |
 | Needs labels? | — | Teacher poems | No: rewards are computed by code |
 | Settings | — | 2 epochs, lr 2e-5 (410M: 3e-5), batch 64, cosine schedule, bf16 mixed precision | 1,000 steps, 8 poems per prompt, KL β = 0.04, lr 1e-6 |
-| Time on 8 × A6000 | — | 5 min (410M), 13 min (1.4B) | 1 h 50 min |
+| Training time | — | 5 min (410M), 13 min (1.4B) | 1 h 50 min |
 
 **SFT** shows the model good poems and asks it to reproduce them. It learns whatever the data shows: topic, structure, style.
 

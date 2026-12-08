@@ -111,7 +111,7 @@ footer{margin-top:80px;border-top:1px solid var(--line);padding:24px 16px 40px;f
   <ol class="pipe">
     <li><div><b>Topics from a dictionary.</b> WordNet sorts every English noun into 26 categories. We kept nine whole categories (feeling, animal, plant, body, food, natural object, phenomenon, time, location), every word in them, with no hand-picking: 9,034 topics. 15% of each category is held out.</div></li>
     <li><div><b>Six poems per topic.</b> Two free verse, a haiku, rhymed quatrains, rhyming couplets and a sonnet, each with a precise form specification and a random tone: 54,204 tasks.</div></li>
-    <li><div><b>The teacher writes.</b> qwen3.8:27b, thinking disabled, on eight GPUs: 8.5 hours, zero errors. Rule-based filters (line count, repetition, duplicates, stray titles) keep 52,988 poems, or 98%.</div></li>
+    <li><div><b>The teacher writes.</b> qwen3.8:27b, with thinking disabled, generated the poems in 8.5 hours without errors. Rule-based filters (line count, repetition, duplicates, stray titles) keep 52,988 poems, or 98%.</div></li>
     <li><div><b>Many ways of asking.</b> The student sees one of 19 training phrasings, from <code>Topic: fox</code> to <code>Could you write me a poem about fox?</code> to the bare word, re-drawn every epoch. Four more phrasings are kept for testing only.</div></li>
   </ol>
 
@@ -124,7 +124,7 @@ footer{margin-top:80px;border-top:1px solid var(--line);padding:24px 16px 40px;f
       <tr><td>Signal</td><td>Cross-entropy on each token of the poem</td><td>Reward: form, rhyme, repetition, finishing, topic</td></tr>
       <tr><td>Labels</td><td>Teacher poems</td><td>None; rewards are computed by code</td></tr>
       <tr><td>Settings</td><td>2 epochs, lr 2e-5, batch 64</td><td>1,000 steps, lr 1e-6, KL β = 0.04</td></tr>
-      <tr><td>Time, 8 GPUs</td><td>13 minutes (1.4B)</td><td>1 hour 50 minutes</td></tr>
+      <tr><td>Training time</td><td>13 minutes (1.4B)</td><td>1 hour 50 minutes</td></tr>
     </tbody></table></div>
 </article>
 

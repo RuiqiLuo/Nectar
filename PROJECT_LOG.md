@@ -63,9 +63,8 @@ The 9 categories give **9,034 topics**. 15% of each category is held out for eva
 - Decision: keep the prompt as it is and filter afterwards instead of regenerating.
 
 **Full run.** Started 2026-12-08.
-- Setup: 8 × A6000, one Ollama server per GPU.
 - Speed: about 6,200 poems/hour, so about 9 hours in total.
-- Raising concurrency per GPU from 8 to 16 gave no speed-up. The Ollama log shows `n_seq_max = 1`, which suggests requests may not be batched.
+- Increasing request concurrency gave no speed-up. The Ollama log shows `n_seq_max = 1`, which suggests requests may not be batched.
 - The run is resumable: rerunning skips finished tasks.
 
 ## Student input (phrasing templates)
@@ -91,7 +90,7 @@ At training time, each poem is paired with one of **13 training phrasings**:
    - is a duplicate.
 
    Splits are made by topic: held-out topics → `eval`, 2% of training topics → `val`, the rest → `train`. In the smoke test on 2,961 poems, 96% were kept.
-3. **SFT Pythia-410M, then Pythia-1.4B** (`train/sft.py`, 8 GPUs).
+3. **SFT Pythia-410M, then Pythia-1.4B** (`train/sft.py`).
    - Training: 2 epochs; learning rate 3e-5 (410M) / 2e-5 (1.4B); cosine schedule with 3% warmup; global batch size 64; max length 384.
    - Precision: fp32 master weights with bf16 autocast.
    - Loss: on the poem and EOS only.

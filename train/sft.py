@@ -3,8 +3,8 @@
 Each example = phrasing template (sampled anew every time the example is read) + blank line + poem + EOS.
 The loss covers only the poem and EOS, not the prompt.
 
-Usage (single GPU or torchrun for several):
-  torchrun --nproc_per_node 8 train/sft.py --model EleutherAI/pythia-1.4b --data data/sft --out runs/sft_1.4b --lr 2e-5
+Usage:
+  torchrun --nproc_per_node auto train/sft.py --model EleutherAI/pythia-1.4b --data data/sft --out runs/sft_1.4b --lr 2e-5
 """
 import argparse
 import json
