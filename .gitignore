@@ -8,3 +8,5 @@ __pycache__/
 /runs/**/*.safetensors
 /runs/**/training_args.bin
 /runs/**/GATE_*
+
+/hub/build/

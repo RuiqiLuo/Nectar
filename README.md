@@ -1,8 +1,18 @@
 <p align="center"><img src="assets/logo.svg" alt="Nectar" width="420"></p>
 
+<p align="center">
+  <a href="https://huggingface.co/RuiqiLuo/Nectar-1.4B"><img src="https://img.shields.io/badge/Hugging%20Face-Nectar--1.4B-FFD21E?logo=huggingface&logoColor=black" alt="Nectar-1.4B on Hugging Face"></a>
+  <a href="https://huggingface.co/RuiqiLuo/Nectar-410M"><img src="https://img.shields.io/badge/Hugging%20Face-Nectar--410M-FFD21E?logo=huggingface&logoColor=black" alt="Nectar-410M on Hugging Face"></a>
+</p>
+
 **Nectar** is a family of language models (410M–1.4B parameters) fine-tuned to write poems on a given topic.
 
 Explore side-by-side outputs of every model on the same prompts on the **[Nectar comparison site](https://ruiqiluo.github.io/Netcar/)**.
+
+Models on Hugging Face:
+
+- **[Nectar-1.4B](https://huggingface.co/RuiqiLuo/Nectar-1.4B)**: Pythia-1.4B, SFT + GRPO (best at following the form)
+- **[Nectar-410M](https://huggingface.co/RuiqiLuo/Nectar-410M)**: Pythia-410M, SFT only (smaller and faster)
 
 ## Why
 
@@ -111,7 +121,24 @@ Full metrics are in `runs/summary.md`, and samples in `runs/*/eval/samples.md`.
 
 ## Try it
 
-The fine-tuned models require local weights. Run `train/pipeline.sh` in the training environment to produce the weights under `runs/`.
+### In Colab or any notebook
+
+The released models download from Hugging Face. To run the demo notebook, open [`Nectar_demo.ipynb`](https://huggingface.co/RuiqiLuo/Nectar-1.4B/blob/main/Nectar_demo.ipynb) in Colab, or run:
+
+```python
+!pip -q install -U transformers
+!wget -q https://huggingface.co/RuiqiLuo/Nectar-1.4B/resolve/main/nectar.py -O nectar.py
+from nectar import write_poem
+
+print(write_poem("winter"))                          # Nectar-1.4B, any form
+print(write_poem("fox", form="haiku"))
+print(write_poem("moon", model="410M"))              # Nectar-410M
+print(write_poem(prompt="Could you write me a poem about rain?"))
+```
+
+### From local training runs
+
+To call a model from a local run, run `train/pipeline.sh` in the training environment first to produce the weights under `runs/`.
 
 ```bash
 conda activate nectar
@@ -130,5 +157,6 @@ Models: `base`, `sft410`, `sft`, `grpo`. Forms: `free_verse`, `haiku`, `rhymed_q
 | `distill/` | topic building (`wordnet_topics.py`), tasks (`build_tasks.py`), teacher generation (`generate.py`, `ollama_pool.sh`), phrasings (`templates.py`) |
 | `train/` | filtering, SFT, GRPO, evaluation, and the end-to-end `pipeline.sh` |
 | `showcase/` | side-by-side generation for the comparison site |
+| `hub/` | Hugging Face release: `nectar.py`, demo notebook, model cards, `release.py` (export fp16 + upload) |
 | `poem.py` | write poems with any trained model |
 | `PROJECT_LOG.md` | decisions and progress log |
