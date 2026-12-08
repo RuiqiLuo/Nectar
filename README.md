@@ -7,8 +7,6 @@
 
 **Nectar** consists of two Pythia-based language models with 410 million and 1.4 billion parameters. Both write short poems in English from a topic you provide. You can also ask for a specific form, including free verse, haiku, quatrains, couplets, and sonnets.
 
-**Nectar-410M** is the lighter model, trained with supervised fine-tuning on poems written by a larger teacher model. **Nectar-1.4B** follows the same approach and adds reinforcement learning with GRPO. It matched the expected line count in 99% of evaluations on held-out topics, compared with 80% for Nectar-410M.
-
 ## Why
 
 In our earlier Stage 2 (topic → poem fine-tuning on about 700 tag-derived pairs), the topic barely changed the output: with the same random seed, a model wrote the same first line whatever the topic. The training pairs were too few and too noisy. Nectar builds a large, clean topic → poem dataset instead.
