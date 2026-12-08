@@ -1,6 +1,6 @@
 <p align="center"><img src="assets/logo.svg" alt="Nectar" width="420"></p>
 
-**Nectar** teaches a small language model (Pythia, 410M–1.4B parameters) to write a poem about a given topic. A large teacher model writes the training poems, and the small student learns from them (*distillation*).
+**Nectar** teaches a small language model (Pythia, 410M–1.4B parameters) to write a poem about a given topic.
 
 Explore side-by-side outputs of every model on the same prompts on the **[Nectar comparison site](https://ruiqiluo.github.io/Netcar/)**.
 
