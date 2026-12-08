@@ -77,6 +77,40 @@ At training time, each poem is paired with one of **13 training phrasings**:
 
 **3 more phrasings are held out** and used only at test time. The phrasing is re-sampled every epoch, so it adds variety without extra generation.
 
+## Training pipeline (queued, runs automatically after generation)
+
+`train/pipeline.sh` was launched on 2026-12-08. It waits until generation has finished and Ollama has stopped, then runs these steps in order. It stops at the first failed gate.
+
+1. **Retry.** Regenerate any poems that failed.
+2. **Filter** (`train/filter_data.py`, rules only). A poem is removed if it:
+   - did not finish;
+   - has a title or commentary;
+   - has the wrong line count for its form;
+   - repeats a line;
+   - has repeat4 above 0.15;
+   - is a duplicate.
+
+   Splits are made by topic: held-out topics → `eval`, 2% of training topics → `val`, the rest → `train`. In the smoke test on 2,961 poems, 96% were kept.
+3. **SFT Pythia-410M, then Pythia-1.4B** (`train/sft.py`, 8 GPUs).
+   - Training: 2 epochs; learning rate 3e-5 (410M) / 2e-5 (1.4B); cosine schedule with 3% warmup; global batch size 64; max length 384.
+   - Precision: fp32 master weights with bf16 autocast.
+   - Loss: on the poem and EOS only.
+   - Phrasing: re-sampled every time an example is read. Half the examples use topic-only phrasings and half use form phrasings (e.g. `Write a haiku about X.`).
+   - Gate: validation loss must go down.
+4. **Evaluate** (`train/evaluate.py`) the base 1.4B model and both SFT models. Three tests:
+   - held-out topics;
+   - words from categories not used in training;
+   - the same-seed diagnostic (does the topic change the poem?).
+
+   Metrics: EOS rate, empty rate, repeat4, topic mention, form line-count compliance, rhyme score.
+5. **GRPO on the 1.4B SFT model** (`train/grpo.py`, TRL).
+   - Settings: 1,000 steps; 8 generations per prompt; KL β = 0.04; learning rate 1e-6.
+   - Rewards (rule-based only): form + rhyme + repetition penalty + finished-with-EOS + topic mention (weight 0.3).
+   - Gate before GRPO: the SFT model's EOS rate on held-out topics must be ≥ 0.5 and its empty rate ≤ 0.2.
+6. **Evaluate GRPO** and write `runs/summary.md`.
+
+Log file: `logs/pipeline.log`. Model outputs go to `runs/`; data goes to `data/sft/`.
+
 ## Evaluation (planned)
 
 - Held-out topics from the 9 training categories.

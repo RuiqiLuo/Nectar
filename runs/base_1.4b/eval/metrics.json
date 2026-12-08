@@ -1,0 +1,37 @@
+{
+ "model": "EleutherAI/pythia-1.4b",
+ "heldout_topics": {
+  "n": 405,
+  "eos_rate": 0.24691358024691357,
+  "empty_rate": 0.10123456790123457,
+  "repeat4": 0.02327391810111368,
+  "mentions_topic": 0.1580246913580247,
+  "mean_lines": 17.298765432098765,
+  "form_line_count_ok": 0.25925925925925924,
+  "rhyme_score": 0.00655852084423513
+ },
+ "other_categories": {
+  "n": 60,
+  "eos_rate": 0.2833333333333333,
+  "empty_rate": 0.08333333333333333,
+  "repeat4": 0.03516546813820085,
+  "mentions_topic": 0.2833333333333333,
+  "mean_lines": 17.45,
+  "form_line_count_ok": 0.23333333333333334,
+  "rhyme_score": 0.025160256410256415
+ },
+ "heldout_phrasings": {
+  "n": 135,
+  "eos_rate": 0.26666666666666666,
+  "empty_rate": 0.2074074074074074,
+  "repeat4": 0.015559200147995311,
+  "mentions_topic": 0.26666666666666666,
+  "mean_lines": 13.792592592592593,
+  "form_line_count_ok": 0.2222222222222222,
+  "rhyme_score": 0.0
+ },
+ "same_seed": {
+  "n_topics": 20,
+  "distinct_first_lines": 0.8
+ }
+}

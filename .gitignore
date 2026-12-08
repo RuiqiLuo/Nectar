@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+
+/logs/
+/distill/logs/
+
+/runs/**/checkpoint-*/
+/runs/**/*.safetensors
+/runs/**/training_args.bin
+/runs/**/GATE_*

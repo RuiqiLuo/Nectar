@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1080 360" role="img" aria-label="Nectar">
+  <defs>
+    <!-- one petal pointing up from the flower centre (0,0): rounded, with a soft notched rim -->
+    <path id="petal" d="M0 10 C-38 -4 -70 -48 -68 -98 C-66 -130 -46 -150 -26 -146 C-16 -162 6 -166 18 -156 C36 -160 58 -146 60 -122 C76 -110 78 -86 68 -62 C54 -28 32 -2 0 10 Z"/>
+  </defs>
+  <g transform="translate(180 185)">
+    <use xlink:href="#petal" fill="#E8717A" transform="rotate(0)"/>
+    <use xlink:href="#petal" fill="#F4A684" transform="rotate(72)"/>
+    <use xlink:href="#petal" fill="#F4B0B3" transform="rotate(144)"/>
+    <use xlink:href="#petal" fill="#EE8A89" transform="rotate(216)"/>
+    <use xlink:href="#petal" fill="#F4AFB4" transform="rotate(288)"/>
+    <!-- scalloped yellow centre -->
+    <g fill="#FBC54F">
+      <circle r="27"/>
+      <circle cx="0" cy="-28" r="10"/><circle cx="20" cy="-20" r="10"/><circle cx="28" cy="0" r="10"/>
+      <circle cx="20" cy="20" r="10"/><circle cx="0" cy="28" r="10"/><circle cx="-20" cy="20" r="10"/>
+      <circle cx="-28" cy="0" r="10"/><circle cx="-20" cy="-20" r="10"/>
+    </g>
+  </g>
+  <text x="370" y="268" fill="#5A2737" font-family="'Young Serif','Gloock',Georgia,'DejaVu Serif','Times New Roman',serif"
+        font-size="210" letter-spacing="-4">Nectar</text>
+</svg>

@@ -1,0 +1,37 @@
+{
+ "model": "runs/sft_1.4b",
+ "heldout_topics": {
+  "n": 405,
+  "eos_rate": 1.0,
+  "empty_rate": 0.0,
+  "repeat4": 0.00014015608209664093,
+  "mentions_topic": 0.024691358024691357,
+  "mean_lines": 10.829629629629629,
+  "form_line_count_ok": 0.8888888888888888,
+  "rhyme_score": 0.020483193277310924
+ },
+ "other_categories": {
+  "n": 60,
+  "eos_rate": 1.0,
+  "empty_rate": 0.0,
+  "repeat4": 0.0002976190476190484,
+  "mentions_topic": 0.13333333333333333,
+  "mean_lines": 11.116666666666667,
+  "form_line_count_ok": 0.9666666666666667,
+  "rhyme_score": 0.0
+ },
+ "heldout_phrasings": {
+  "n": 135,
+  "eos_rate": 1.0,
+  "empty_rate": 0.0,
+  "repeat4": 0.00029120559114735015,
+  "mentions_topic": 0.014814814814814815,
+  "mean_lines": 11.725925925925926,
+  "form_line_count_ok": 0.9259259259259259,
+  "rhyme_score": 0.0
+ },
+ "same_seed": {
+  "n_topics": 20,
+  "distinct_first_lines": 0.9
+ }
+}

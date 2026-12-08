@@ -1,0 +1,36 @@
+{
+ "input": 54204,
+ "kept": 52988,
+ "train": 44109,
+ "val": 908,
+ "eval": 7971,
+ "kept_by_form": {
+  "haiku": 8998,
+  "couplets": 8976,
+  "free_verse": 17423,
+  "rhymed_quatrains": 8945,
+  "sonnet": 8646
+ },
+ "dropped": {
+  "couplets/line_count": 54,
+  "couplets/non_english": 1,
+  "couplets/repeated_line": 3,
+  "free_verse/line_count": 512,
+  "free_verse/non_english": 6,
+  "free_verse/repeated_line": 127,
+  "haiku/duplicate": 1,
+  "haiku/line_count": 22,
+  "haiku/non_english": 2,
+  "haiku/repeated_line": 2,
+  "haiku/title_or_commentary": 1,
+  "haiku/unfinished_or_empty": 8,
+  "rhymed_quatrains/line_count": 77,
+  "rhymed_quatrains/non_english": 2,
+  "rhymed_quatrains/repeated_line": 6,
+  "rhymed_quatrains/unfinished_or_empty": 4,
+  "sonnet/line_count": 355,
+  "sonnet/non_english": 2,
+  "sonnet/repeated_line": 4,
+  "sonnet/unfinished_or_empty": 27
+ }
+}

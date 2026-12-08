@@ -1,0 +1,37 @@
+{
+ "model": "runs/grpo_1.4b",
+ "heldout_topics": {
+  "n": 405,
+  "eos_rate": 1.0,
+  "empty_rate": 0.0,
+  "repeat4": 0.0003324612212593702,
+  "mentions_topic": 0.928395061728395,
+  "mean_lines": 10.37283950617284,
+  "form_line_count_ok": 0.9938271604938271,
+  "rhyme_score": 0.021398432790837852
+ },
+ "other_categories": {
+  "n": 60,
+  "eos_rate": 1.0,
+  "empty_rate": 0.0,
+  "repeat4": 0.00016666666666666682,
+  "mentions_topic": 1.0,
+  "mean_lines": 11.3,
+  "form_line_count_ok": 1.0,
+  "rhyme_score": 0.008928571428571428
+ },
+ "heldout_phrasings": {
+  "n": 135,
+  "eos_rate": 1.0,
+  "empty_rate": 0.0,
+  "repeat4": 0.0009376465072667605,
+  "mentions_topic": 0.8666666666666667,
+  "mean_lines": 10.985185185185186,
+  "form_line_count_ok": 1.0,
+  "rhyme_score": 0.012987012987012986
+ },
+ "same_seed": {
+  "n_topics": 20,
+  "distinct_first_lines": 1.0
+ }
+}
