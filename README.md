@@ -5,14 +5,9 @@
   <a href="https://huggingface.co/RuiqiLuo/Nectar-410M"><img src="https://img.shields.io/badge/Hugging%20Face-Nectar--410M-FFD21E?logo=huggingface&logoColor=FFD21E" alt="Nectar-410M on Hugging Face"></a>
 </p>
 
-**Nectar** is a family of language models (410M–1.4B parameters) fine-tuned to write poems on a given topic.
+**Nectar** consists of two Pythia-based language models with 410 million and 1.4 billion parameters. Both write short poems in English from a topic you provide. You can also ask for a specific form, including free verse, haiku, quatrains, couplets, and sonnets.
 
-Explore side-by-side outputs of every model on the same prompts on the **[Nectar comparison site](https://ruiqiluo.github.io/Netcar/)**.
-
-Models on Hugging Face:
-
-- **[Nectar-1.4B](https://huggingface.co/RuiqiLuo/Nectar-1.4B)**: Pythia-1.4B, SFT + GRPO (best at following the form)
-- **[Nectar-410M](https://huggingface.co/RuiqiLuo/Nectar-410M)**: Pythia-410M, SFT only (smaller and faster)
+**Nectar-410M** is the lighter model, trained with supervised fine-tuning on poems written by a larger teacher model. **Nectar-1.4B** follows the same approach and adds reinforcement learning with GRPO. It matched the expected line count in 99% of evaluations on held-out topics, compared with 80% for Nectar-410M.
 
 ## Why
 
