@@ -1,8 +1,8 @@
 <p align="center"><img src="assets/logo.svg" alt="Nectar" width="420"></p>
 
 <p align="center">
-  <a href="https://huggingface.co/RuiqiLuo/Nectar-1.4B"><img src="https://img.shields.io/badge/Hugging%20Face-Nectar--1.4B-FFD21E?logo=huggingface&logoColor=black" alt="Nectar-1.4B on Hugging Face"></a>
-  <a href="https://huggingface.co/RuiqiLuo/Nectar-410M"><img src="https://img.shields.io/badge/Hugging%20Face-Nectar--410M-FFD21E?logo=huggingface&logoColor=black" alt="Nectar-410M on Hugging Face"></a>
+  <a href="https://huggingface.co/RuiqiLuo/Nectar-1.4B"><img src="https://img.shields.io/badge/Hugging%20Face-Nectar--1.4B-FFD21E?logo=huggingface&logoColor=FFD21E" alt="Nectar-1.4B on Hugging Face"></a>
+  <a href="https://huggingface.co/RuiqiLuo/Nectar-410M"><img src="https://img.shields.io/badge/Hugging%20Face-Nectar--410M-FFD21E?logo=huggingface&logoColor=FFD21E" alt="Nectar-410M on Hugging Face"></a>
 </p>
 
 **Nectar** is a family of language models (410M–1.4B parameters) fine-tuned to write poems on a given topic.
