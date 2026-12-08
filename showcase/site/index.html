@@ -4,184 +4,76 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nectar poem comparison</title>
-<meta name="claude:search" content="An editorial research write-up on teaching small language models to write poems from a topic by distilling a large teacher model. Its centrepiece is an interactive figure: pick a topic word and a poetic form to read five models' poems for the same prompt side by side. Calm long-form layout like a technical blog post, with serif headings, a results chart and comparison tables.">
+<meta name="claude:search" content="A side-by-side reader of poems written by five language models for the same prompt. Pick a topic word and a poetic form, and the five poems appear in parallel columns on an off-white page. A minimal comparison tool, like a parallel-text edition.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Inter:wght@400;500;600&display=swap">
 <style>
-/* VOICE a calm research write-up: plain words, generous air, nothing decorative
-   IDEA a long-form technical blog post whose main figure is a parallel-text reading of five models' poems
-   PICTURE the interactive comparison figure, wider than the text column, opened on winter / haiku
-   COLOUR warm off-white paper, near-black ink, warm greys; one quiet ochre accent for the active choice and GRPO
-   TYPE Source Serif 4 for headings and poems, Inter for body and interface
-   LAYOUT 680px reading column; figures break out to 1200px; stacks to one column on phones */
-:root{color-scheme:light dark;--bg:light-dark(#f8f7f3,#1a1917);--ink:light-dark(#1f1e1c,#ecebe6);--mute:light-dark(#6b6862,#a9a59c);--line:light-dark(#e2dfd6,#34322d);--card:light-dark(#ffffff,#22211e);--tint:light-dark(#efede6,#26241f);--acc:light-dark(#a86b1f,#e0a756)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* VOICE a quiet reading tool; nothing on the page but the choice and the poems
+   IDEA a parallel-text edition: one request, five poets, set in facing columns
+   PICTURE the five-column comparison itself, opened on winter / haiku
+   COLOUR fixed off-white paper, near-black ink, warm greys, one ochre mark for the active choice
+   TYPE Source Serif 4 for poems, Inter for controls and column heads
+   LAYOUT one 1280px block, every row on the same left edge; columns snap-scroll below 1000px */
+:root,:root[data-theme=dark],:root[data-theme=light]{color-scheme:light;--bg:#f7f5ef;--ink:#1f1e1b;--mute:#76726a;--line:#e3dfd4;--rule:#cfcabd;--chip:#ece8de;--paper:#fffdf8;--acc:#a86b1f}
 *{box-sizing:border-box;min-width:0}
-html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:17px/1.65 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
-a{color:inherit;text-decoration-color:var(--line);text-underline-offset:3px}
-a:hover{text-decoration-color:var(--ink)}
-.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px max(4vw,16px);border-bottom:1px solid var(--line)}
-.mark{display:flex;align-items:center;gap:10px;font:600 17px Inter,sans-serif;text-decoration:none}
-.mark svg{width:26px;height:26px}
-.nav span{font-size:14px;color:var(--mute)}
-.col{max-width:680px;margin:0 auto;padding:0 16px}
-.wide{max-width:1200px;margin:0 auto;padding:0 max(2vw,16px)}
-.hero{padding-top:clamp(40px,7vw,88px)}
-.kicker{font-size:14px;color:var(--mute);margin:0 0 18px}
-h1{font:500 clamp(34px,5vw,52px)/1.08 "Source Serif 4",Georgia,serif;letter-spacing:-.02em;margin:0;text-wrap:balance}
-.lede{font:400 clamp(19px,2.1vw,22px)/1.5 "Source Serif 4",Georgia,serif;color:var(--mute);margin:20px 0 0}
-.meta{font-size:14px;color:var(--mute);margin:26px 0 0;padding-top:18px;border-top:1px solid var(--line)}
-h2{font:500 clamp(26px,3vw,32px)/1.2 "Source Serif 4",Georgia,serif;letter-spacing:-.01em;margin:64px 0 14px}
-h3{font:600 17px/1.4 Inter,sans-serif;margin:30px 0 8px}
-p{margin:0 0 18px}
-ul{padding-left:20px;margin:0 0 18px}li{margin-bottom:6px}
-code{font:15px ui-monospace,Menlo,monospace;background:var(--tint);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
-figure{margin:40px 0}
-figcaption{font-size:14px;color:var(--mute);max-width:680px;margin:14px auto 0;padding:0 16px}
-.ctl{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:2px}
-.ctl button{font:500 15px Inter,sans-serif;background:none;border:0;color:var(--mute);padding:10px 0;min-height:44px;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-3px}
-.ctl button:hover{color:var(--ink)}
-.ctl button[aria-pressed=true]{color:var(--ink);border-bottom-color:var(--acc)}
-.ctl button:focus-visible,.seg button:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
-.bar2{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;margin:16px 0 18px}
-.seg{display:inline-flex;flex-wrap:wrap;background:var(--tint);border-radius:9px;padding:3px;gap:2px}
-.seg button{font:500 14px Inter,sans-serif;border:0;background:none;color:var(--mute);padding:8px 13px;min-height:38px;border-radius:7px;cursor:pointer}
-.seg button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
-.pr{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;font-size:14px;color:var(--mute)}
-.pr code{font-size:14px;white-space:pre-wrap}
-.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid var(--ink)}
-.m{padding:14px 16px 18px;border-right:1px solid var(--line);display:flex;flex-direction:column}
-.m:last-child{border-right:0}
-.m h4{margin:0 0 2px;font:600 15px/1.3 Inter,sans-serif}
-.m h4.g{color:var(--acc)}
-.m .d{font-size:13px;color:var(--mute);margin-bottom:14px}
-.poem{margin:0;font:16px/1.62 "Source Serif 4",Georgia,serif;white-space:pre-wrap;overflow-wrap:anywhere;max-height:540px;overflow:auto;flex:1}
-.cut{font-size:13px;color:var(--mute);font-style:italic;margin-top:10px;padding-top:8px;border-top:1px dashed var(--line)}
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;border-top:1px solid var(--ink);padding-top:18px}
-.stats h4{font:600 15px Inter,sans-serif;margin:0 0 2px}
-.stats .s{font-size:13px;color:var(--mute);margin:0 0 14px}
-.r{display:grid;grid-template-columns:92px minmax(0,1fr) 48px;gap:10px;align-items:center;font-size:14px;margin-bottom:9px}
-.r .t{height:10px;background:var(--tint);border-radius:2px;overflow:hidden}
-.r .t i{display:block;height:100%;background:var(--mute)}
-.r.st .t i{background:var(--ink)}.r.gr .t i{background:var(--acc)}
-.r .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-.scroll{overflow-x:auto}
-table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.45}
-th,td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
-thead th{font-weight:600;border-bottom:1px solid var(--ink)}
-td:first-child{color:var(--mute);white-space:nowrap}
-.pipe{list-style:none;padding:0;margin:20px 0 24px;counter-reset:p}
-.pipe li{counter-increment:p;display:grid;grid-template-columns:34px minmax(0,1fr);padding:12px 0;border-top:1px solid var(--line);margin:0}
-.pipe li:before{content:counter(p);font:500 18px "Source Serif 4",serif;color:var(--mute)}
-.pipe b{font-weight:600}
-pre.cmd{background:var(--tint);padding:14px 16px;border-radius:8px;font:14px/1.6 ui-monospace,Menlo,monospace;overflow-x:auto;margin:0 0 18px}
-footer{margin-top:80px;border-top:1px solid var(--line);padding:24px 16px 40px;font-size:14px;color:var(--mute)}
-@media(max-width:1000px){.grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory}.m{flex:0 0 min(300px,80vw);scroll-snap-align:start}.stats{grid-template-columns:minmax(0,1fr);gap:24px}}
-@media(max-width:600px){body{font-size:16px}.nav span{display:none}table{font-size:13px}td:first-child{white-space:normal}}
-@media(prefers-reduced-motion:no-preference){.grid .m{animation:f .3s ease both}@keyframes f{from{opacity:0}}}
+html,body{margin:0;min-height:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+.page{max-width:1280px;margin:0 auto;padding:40px 32px 56px}
+.topics{display:flex;flex-wrap:wrap;gap:0 26px;border-bottom:1px solid var(--line)}
+.topics button{font:500 16px Inter,sans-serif;background:none;border:0;padding:12px 0 13px;color:var(--mute);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px}
+.topics button:hover{color:var(--ink)}
+.topics button[aria-pressed=true]{color:var(--ink);border-bottom-color:var(--acc)}
+.forms{display:flex;flex-wrap:wrap;gap:6px;margin-top:20px}
+.forms button{font:500 14px Inter,sans-serif;background:var(--chip);border:0;color:var(--mute);padding:0 14px;height:36px;border-radius:18px;cursor:pointer}
+.forms button:hover{color:var(--ink)}
+.forms button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+button:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.prompt{margin:22px 0 0;font:13.5px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--mute);white-space:pre-wrap}
+.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin-top:18px;align-items:stretch}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:20px 20px 22px;display:flex;flex-direction:column}
+.card h2{margin:0;font:600 15px/1.3 Inter,sans-serif}
+.card .d{margin:2px 0 0;font-size:13px;color:var(--mute)}
+.card hr{border:0;border-top:1px solid var(--line);margin:16px 0}
+.poem{margin:0;font:16px/1.65 "Source Serif 4",Georgia,serif;white-space:pre-wrap;overflow-wrap:anywhere;flex:1}
+.cut{margin-top:16px;font-size:12.5px;color:var(--mute)}
+@media(max-width:1000px){.page{padding:28px 20px 40px}.grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding-bottom:6px}.card{flex:0 0 min(300px,82vw);scroll-snap-align:start}}
+@media(max-width:600px){.page{padding:20px 16px 32px}.topics{gap:0 18px;flex-wrap:nowrap;overflow-x:auto}.topics button{flex:none}}
 </style>
 </head>
 <body>
-<nav class="nav"><a class="mark" href="#top"><svg viewBox="-170 -170 340 340" aria-hidden="true"><defs><path id="pt" d="M0 10 C-38 -4 -70 -48 -68 -98 C-66 -130 -46 -150 -26 -146 C-16 -162 6 -166 18 -156 C36 -160 58 -146 60 -122 C76 -110 78 -86 68 -62 C54 -28 32 -2 0 10 Z"/></defs><use href="#pt" fill="#E8717A"/><use href="#pt" fill="#F4A684" transform="rotate(72)"/><use href="#pt" fill="#F4B0B3" transform="rotate(144)"/><use href="#pt" fill="#EE8A89" transform="rotate(216)"/><use href="#pt" fill="#F4AFB4" transform="rotate(288)"/><circle r="34" fill="#FBC54F"/></svg>Nectar</a><span>CSE 354 · Poetry generation</span></nav>
-
-<header class="col hero" id="top">
-  <p class="kicker">Research note · Distillation</p>
-  <h1>Teaching a small model to write a poem about anything</h1>
-  <p class="lede">A 27B teacher wrote 54,000 poems on 9,000 dictionary topics. Pythia-1.4B, trained on them, went from rambling continuations to finished, well-formed poems, but it has not learned to rhyme.</p>
-  <p class="meta">Students: Pythia-410M and Pythia-1.4B · Teacher: qwen3.8:27b · Methods: SFT, then GRPO</p>
-</header>
-
-<figure class="wide" aria-label="Interactive comparison of five models">
-  <div class="ctl" id="words" role="group" aria-label="Topic"></div>
-  <div class="bar2">
-    <div class="seg" id="forms" role="group" aria-label="Form"></div>
-    <div class="pr"><code id="ptext"></code><span id="pmeta"></span></div>
-  </div>
-  <div class="grid" id="grid"><p style="padding:16px">Loading poems…</p></div>
-  <figcaption>Figure 1. One prompt, five models, the same random seed. Choose a topic and a form. Sampling: temperature 0.8, top-p 0.9, at most 320 new tokens; one sample per model, not selected. “mother” comes from a WordNet category never used in training; “love” is a held-out topic.</figcaption>
-</figure>
-
-<article class="col">
-  <h2>The problem</h2>
-  <p>Our earlier topic-to-poem models ignored the topic. With the same random seed, a fine-tuned model wrote the same first line whether it was asked about love or rain. Its training data, about 700 topic–poem pairs mined from tags, was too small and too noisy to teach the connection.</p>
-  <p>Nectar replaces that data. A large model writes clean poems for a systematic list of topics, and small models learn from them: sequence-level distillation.</p>
-
-  <h2>How the data was built</h2>
-  <ol class="pipe">
-    <li><div><b>Topics from a dictionary.</b> WordNet sorts every English noun into 26 categories. We kept nine whole categories (feeling, animal, plant, body, food, natural object, phenomenon, time, location), every word in them, with no hand-picking: 9,034 topics. 15% of each category is held out.</div></li>
-    <li><div><b>Six poems per topic.</b> Two free verse, a haiku, rhymed quatrains, rhyming couplets and a sonnet, each with a precise form specification and a random tone: 54,204 tasks.</div></li>
-    <li><div><b>The teacher writes.</b> qwen3.8:27b, with thinking disabled, generated the poems in 8.5 hours without errors. Rule-based filters (line count, repetition, duplicates, stray titles) keep 52,988 poems, or 98%.</div></li>
-    <li><div><b>Many ways of asking.</b> The student sees one of 19 training phrasings, from <code>Topic: fox</code> to <code>Could you write me a poem about fox?</code> to the bare word, re-drawn every epoch. Four more phrasings are kept for testing only.</div></li>
-  </ol>
-
-  <h2>Two ways to train</h2>
-  <p><b>Supervised fine-tuning (SFT)</b> shows the model the teacher's poems and trains it to reproduce them, token by token, with the loss on the poem only. <b>GRPO</b> starts from the SFT model, lets it write eight poems for each prompt, scores them with code, and makes the above-average ones more likely. It needs no human labels and no reward model.</p>
-  <div class="scroll"><table>
-    <thead><tr><th></th><th>SFT</th><th>GRPO</th></tr></thead>
-    <tbody>
-      <tr><td>Learns from</td><td>The teacher's poems</td><td>Its own poems, compared within a group of eight</td></tr>
-      <tr><td>Signal</td><td>Cross-entropy on each token of the poem</td><td>Reward: form, rhyme, repetition, finishing, topic</td></tr>
-      <tr><td>Labels</td><td>Teacher poems</td><td>None; rewards are computed by code</td></tr>
-      <tr><td>Settings</td><td>2 epochs, lr 2e-5, batch 64</td><td>1,000 steps, lr 1e-6, KL β = 0.04</td></tr>
-      <tr><td>Training time</td><td>13 minutes (1.4B)</td><td>1 hour 50 minutes</td></tr>
-    </tbody></table></div>
-</article>
-
-<figure class="wide" aria-label="Results on held-out topics">
-  <div class="stats" id="stats"></div>
-  <figcaption>Figure 2. Results on held-out topics (405 prompts each). Rhyme score is the share of required rhyme pairs that rhyme, by the CMU pronouncing dictionary.</figcaption>
-</figure>
-
-<article class="col">
-  <h2>What we found</h2>
-  <ul>
-    <li><b>The base model does not write poems on request.</b> Asked for a poem about music, it produces a fake anthology index; a quarter of its outputs ever stop.</li>
-    <li><b>SFT makes every output a finished poem.</b> All outputs end on their own, none are empty or repetitive, and validation loss falls from 3.30 to 2.25.</li>
-    <li><b>GRPO perfects the shape.</b> Sonnets with the right 14 lines rise from 63% to 100%, and the poems hold their topic. The cost is sameness: most now open with “The <i>topic</i>…”.</li>
-    <li><b>Rhyme is not learned.</b> Students rhyme 2% of required pairs; the teacher, 67%. Rhyming means planning a sound a line ahead, and these tokens carry no sound. GRPO could not help, because almost no sample rhymed and the reward had nothing to compare.</li>
-  </ul>
-
-  <h2>Try it</h2>
-  <pre class="cmd">conda activate nectar
-python poem.py --topic winter --form haiku
-python poem.py --topic fox --models base sft grpo
-python poem.py -i</pre>
-</article>
-
-<footer class="col">Nectar · CSE 354 project. Topics from WordNet 3.0; teacher qwen3.8:27b; students EleutherAI Pythia.</footer>
-
+<main class="page">
+  <div class="topics" id="topics" role="group" aria-label="Topic"></div>
+  <div class="forms" id="forms" role="group" aria-label="Form"></div>
+  <p class="prompt" id="prompt"></p>
+  <div class="grid" id="grid"></div>
+</main>
 <script>
 {
-const MODELS=[["base","Base","Pythia-1.4B, untrained"],["sft410","SFT 410M","Pythia-410M"],["sft","SFT 1.4B","Pythia-1.4B"],["grpo","GRPO 1.4B","SFT 1.4B + GRPO"],["teacher","Teacher","qwen3.8:27b"]];
+const MODELS=[["base","Base","Pythia-1.4B, untrained"],["sft410","SFT","Pythia-410M"],["sft","SFT","Pythia-1.4B"],["grpo","GRPO","Pythia-1.4B"],["teacher","Teacher","Qwen 27B"]];
 const FORMS=[["topic only","Any form"],["free_verse","Free verse"],["haiku","Haiku"],["rhymed_quatrains","Quatrains"],["couplets","Couplets"],["sonnet","Sonnet"]];
-const STATS=[["Finishes the poem","Ends on its own instead of running on",[.247,1,1,1,null]],["Line count fits the form","For prompts that name a form",[.259,.796,.889,.994,1]],["Rhyme score","Required rhyme pairs that rhyme",[.007,.033,.020,.021,.668]]];
-const NAMES=["Base 1.4B","SFT 410M","SFT 1.4B","GRPO 1.4B","Teacher"];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const slug=f=>f==="topic only"?"any":f.replace(/_/g,"-");
-document.getElementById("stats").innerHTML=STATS.map(([h,s,v])=>`<div><h4>${h}</h4><p class="s">${s}</p>${v.map((x,i)=>`<div class="r ${i===3?"gr":i>0&&i<4?"st":""}"><span>${NAMES[i]}</span><div class="t"><i style="width:${x==null?0:Math.round(x*100)}%"></i></div><span class="v">${x==null?"n/a":h==="Rhyme score"?x.toFixed(2):Math.round(x*100)+"%"}</span></div>`).join("")}</div>`).join("");
+const T=document.getElementById("topics"),F=document.getElementById("forms"),G=document.getElementById("grid"),P=document.getElementById("prompt");
 let data=[],word="winter",form="haiku";
-const W=document.getElementById("words"),F=document.getElementById("forms"),G=document.getElementById("grid");
 function fromHash(){const h=location.hash.slice(1),i=h.indexOf("-");if(i<0)return;const w=h.slice(0,i),f=FORMS.find(x=>slug(x[0])===h.slice(i+1));if(f&&data.some(d=>d.word===w)){word=w;form=f[0]}}
 function render(){
-  W.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.w===word));
+  T.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.w===word));
   F.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.f===form));
   const it=data.find(d=>d.word===word&&d.form===form);if(!it)return;
-  document.getElementById("ptext").textContent=it.prompt.replace(/\n/g," ⏎ ");
-  document.getElementById("pmeta").textContent=it.category.replace("noun.","")+" · "+(it.split==="heldout"?"held-out topic":it.split==="unseen category"?"unseen category":"training topic");
+  P.textContent=it.prompt;
   G.innerHTML=MODELS.map(([k,n,d])=>{const o=it.out[k]||["",true];
-    return `<div class="m"><h4 class="${k==="grpo"?"g":""}">${n}</h4><div class="d">${d}</div><pre class="poem">${o[0]?esc(o[0]):"(no text)"}</pre>${o[1]?"":'<div class="cut">Did not stop; cut off at 320 tokens.</div>'}</div>`}).join("");
+    return `<article class="card"><h2>${n}</h2><p class="d">${d}</p><hr><pre class="poem">${o[0]?esc(o[0]):"(no text)"}</pre>${o[1]?"":'<p class="cut">Did not stop — cut off at 320 tokens</p>'}</article>`}).join("");
 }
 function choose(w,f){word=w;form=f;history.replaceState(null,"","#"+w+"-"+slug(f));render()}
 fetch("data.json").then(r=>r.json()).then(d=>{
-  data=d;const ws=[...new Set(d.map(x=>x.word))];
-  W.innerHTML=ws.map(w=>`<button data-w="${esc(w)}" aria-pressed="false">${esc(w)}</button>`).join("");
-  F.innerHTML=FORMS.map(([f,l])=>`<button data-f="${f}" aria-pressed="false">${l}</button>`).join("");
-  W.addEventListener("click",e=>{const b=e.target.closest("button");if(b)choose(b.dataset.w,form)});
+  data=d;
+  T.innerHTML=[...new Set(d.map(x=>x.word))].map(w=>`<button data-w="${esc(w)}">${esc(w)}</button>`).join("");
+  F.innerHTML=FORMS.map(([f,l])=>`<button data-f="${f}">${l}</button>`).join("");
+  T.addEventListener("click",e=>{const b=e.target.closest("button");if(b)choose(b.dataset.w,form)});
   F.addEventListener("click",e=>{const b=e.target.closest("button");if(b)choose(word,b.dataset.f)});
   addEventListener("hashchange",()=>{fromHash();render()});
   fromHash();render();
-}).catch(()=>{G.innerHTML='<p style="padding:16px">Could not load the poems.</p>'});
+}).catch(()=>{G.textContent="Could not load the poems."});
 }
 </script>
 </body>
