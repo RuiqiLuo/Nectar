@@ -1,6 +1,6 @@
 <p align="center"><img src="assets/logo.svg" alt="Nectar" width="420"></p>
 
-**Nectar** is a family of Pythia-based language models (410M–1.4B parameters) fine-tuned to write poems on a given topic.
+**Nectar** is a family of language models (410M–1.4B parameters) fine-tuned to write poems on a given topic.
 
 Explore side-by-side outputs of every model on the same prompts on the **[Nectar comparison site](https://ruiqiluo.github.io/Netcar/)**.
 
