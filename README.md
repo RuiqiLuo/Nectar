@@ -3,6 +3,7 @@
 <p align="center">
   <a href="https://huggingface.co/RuiqiLuo/Nectar-1.4B"><img src="https://img.shields.io/badge/Hugging%20Face-Nectar--1.4B-FFD21E?logo=huggingface&logoColor=FFD21E" alt="Nectar-1.4B on Hugging Face"></a>
   <a href="https://huggingface.co/RuiqiLuo/Nectar-410M"><img src="https://img.shields.io/badge/Hugging%20Face-Nectar--410M-FFD21E?logo=huggingface&logoColor=FFD21E" alt="Nectar-410M on Hugging Face"></a>
+  <a href="https://huggingface.co/datasets/RuiqiLuo/Nectar-Poems"><img src="https://img.shields.io/badge/Hugging%20Face-Nectar--Poems-FFD21E?logo=huggingface&logoColor=FFD21E" alt="Nectar-Poems dataset on Hugging Face"></a>
 </p>
 
 **Nectar** consists of two Pythia-based language models with 410 million and 1.4 billion parameters. Both write short poems in English from a topic you provide. You can also ask for a specific form, including free verse, haiku, quatrains, couplets, and sonnets.
@@ -69,7 +70,7 @@ A poem is dropped by rule-based filters (`train/filter_data.py`) if it:
 - repeats a line or has heavy word repetition;
 - duplicates another poem.
 
-**52,988 poems kept (98%).** They are split by topic: 44,109 train, 908 validation, and 7,971 held-out evaluation poems.
+**52,988 poems kept (98%).** They are split by topic: 44,109 train, 908 validation, and 7,971 held-out evaluation poems. The full data, including the dropped poems, is on Hugging Face as [Nectar-Poems](https://huggingface.co/datasets/RuiqiLuo/Nectar-Poems).
 
 ### 4. Training algorithms
 
@@ -153,3 +154,27 @@ Models: `base`, `sft410`, `sft`, `grpo`. Forms: `free_verse`, `haiku`, `rhymed_q
 | `hub/` | Hugging Face release: `nectar.py`, demo notebook, model cards, `release.py` (export fp16 + upload) |
 | `poem.py` | write poems with any trained model |
 | `PROJECT_LOG.md` | decisions and progress log |
+
+## Data and license
+
+The full data is public as **[Nectar-Poems](https://huggingface.co/datasets/RuiqiLuo/Nectar-Poems)** on Hugging Face:
+
+| Config | Rows | Contents |
+|---|---:|---|
+| `default` | 44,109 / 908 / 7,971 | filtered train, validation, and held-out test splits |
+| `raw` | 54,204 | every teacher poem, with `kept` and `drop_reason` from the filter |
+| `topics` | 9,034 | topic words with their WordNet category and train / held-out split |
+
+Each poem has `topic`, `category`, `form`, `tone` and `poem`. Things to know about the data:
+
+- **Machine-generated.** All poems were written by Qwen3.8 27B and were not reviewed by people. Some are odd, dark (several tones are bitter, eerie or angry) or loose about rare topics.
+- **Show, don't tell.** Poems rarely name their topic: 1.9% of *feeling* poems contain the topic word, and 4–8% in other categories.
+- **Openings.** About 70% of poems start with "The".
+- **English only.** Many topics are rare words (*sild*, *eubacteria*), because whole WordNet categories were kept.
+
+Licenses:
+
+- Code, models and data are released under [Apache-2.0](LICENSE).
+- Topic words come from WordNet (Princeton WordNet license).
+- The models are fine-tuned from EleutherAI Pythia (Apache-2.0).
+- The poems are outputs of the Qwen model; check its license terms for your use.
