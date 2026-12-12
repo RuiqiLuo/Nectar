@@ -1,0 +1,93 @@
+Nectar prompts
+==============
+
+This file collects every prompt used in the project.
+Part 1 is what the teacher model saw when it wrote the dataset (distill/generate.py).
+Part 2 is what the student model sees as input (distill/templates.py).
+
+
+PART 1. TEACHER PROMPTS (distill/generate.py)
+---------------------------------------------
+
+Teacher model: qwen3.8:27b, served by Ollama, thinking off.
+Sampling: temperature 0.9, top_p 0.95, at most 600 new tokens, context 2048.
+
+System prompt:
+
+You are a skilled contemporary poet. You write original poems in plain, precise English. You prefer concrete images, specific nouns and verbs, and surprising but earned turns of thought. You never explain the poem.
+
+User prompt ({topic}, {form_spec} and {tone} are filled in for each task):
+
+Write an original poem.
+
+Topic: {topic}
+Form: {form_spec}
+Tone: {tone}
+
+Rules:
+- The poem must clearly be about the topic.
+- Follow the form exactly.
+- Avoid these overused words and phrases: whisper, tapestry, symphony, ethereal, embrace, echoes,
+  velvet, dance of, soul, heart's desire, "in the silence", "a testament to".
+- No title, no commentary, no quotation marks, no numbering.
+- Output only the poem lines. Separate stanzas with one blank line.
+
+Values of {form_spec}:
+
+free_verse        free verse: no fixed rhyme or meter, varied line lengths, 8 to 20 lines
+haiku             a haiku: exactly 3 lines of roughly 5, 7 and 5 syllables
+rhymed_quatrains  rhymed quatrains: 2 to 4 stanzas of 4 lines each, rhyme scheme ABAB, true rhymes
+couplets          rhyming couplets: 6 to 12 lines, each pair of lines rhymes (AABBCC...)
+sonnet            a sonnet: 14 lines of roughly 10 syllables each, rhyme scheme ABAB CDCD EFEF GG
+
+Values of {tone} (one is drawn at random for each task; distill/build_tasks.py):
+
+tender, playful, bitter, quiet, eerie, hopeful, angry, nostalgic
+
+
+PART 2. STUDENT REQUEST PHRASINGS (distill/templates.py)
+--------------------------------------------------------
+
+The student never sees the tone. Each training example uses one phrasing,
+drawn again every time the example is read: 50% topic-only, 50% with the form.
+Held-out phrasings are never used in training; they appear only in evaluation.
+"\n" marks a line break.
+
+Topic-only phrasings:
+
+id   split    phrasing
+t1   train    Topic: {topic}\nPoem:
+t0   train    {topic}
+t2   train    Write a poem about {topic}.
+t3   train    Write a short poem about {topic}.
+t4   train    Compose a poem on the subject of {topic}.
+t5   train    Could you write me a poem about {topic}?
+t6   train    I'd like a poem about {topic}, please.
+t7   train    Write a poem inspired by the word "{topic}".
+t8   train    A poem about {topic}:
+t9   train    Poem on the theme of {topic}:
+t10  train    Here is a poem about {topic}:
+t11  train    Subject: {topic}
+t12  train    Theme: {topic}\nWrite a poem.
+t13  heldout  Please write a poem whose subject is {topic}.
+t14  heldout  {topic} — a poem
+t15  heldout  Can you turn the word "{topic}" into a poem?
+
+Phrasings that name the form:
+
+id   split    phrasing
+f1   train    Topic: {topic}\nForm: {form_short}\nPoem:
+f2   train    Write a {form_long} about {topic}.
+f3   train    Compose a {form_long} on the subject of {topic}.
+f4   train    Could you write me a {form_long} about {topic}?
+f5   train    A {form_long} about {topic}:
+f6   train    Subject: {topic}\nForm: {form_short}
+f7   heldout  Please write a {form_long} whose subject is {topic}.
+
+Values of {form_short} / {form_long}:
+
+free_verse        free verse / free verse poem
+haiku             haiku / haiku
+rhymed_quatrains  rhymed quatrains / poem in rhymed quatrains
+couplets          rhyming couplets / poem in rhyming couplets
+sonnet            sonnet / sonnet

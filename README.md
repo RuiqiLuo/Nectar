@@ -144,6 +144,108 @@ python poem.py -i                                    # interactive
 
 Models: `base`, `sft410`, `sft`, `grpo`. Forms: `free_verse`, `haiku`, `rhymed_quatrains`, `couplets`, `sonnet`.
 
+## Code source
+
+We wrote all of the code in this repository ourselves, with help from Claude Code (Claude Opus 5.5). It is not a fork or a modified copy of another code base. It calls these libraries and models without changing them:
+
+| Used for | Library or model | Source |
+|---|---|---|
+| Student models | Pythia-410M, Pythia-1.4B | https://huggingface.co/EleutherAI |
+| SFT | Hugging Face Transformers `Trainer` | https://github.com/huggingface/transformers |
+| GRPO | TRL `GRPOTrainer` | https://github.com/huggingface/trl |
+| Topics | NLTK WordNet, wordfreq | https://www.nltk.org, https://github.com/rspeer/wordfreq |
+| Rhyme checks | pronouncing (CMU Pronouncing Dictionary) | https://github.com/aparrish/pronouncingpy |
+| Teacher model | Ollama with `qwen3.8:27b` | https://ollama.com |
+
+## Files and functions
+
+All files below are our own.
+
+| File | Purpose | Main functions |
+|---|---|---|
+| `distill/wordnet_topics.py` | build the topic pool from whole WordNet noun categories | `main` |
+| `distill/build_tasks.py` | six writing tasks per topic, with a random tone | `main` |
+| `distill/generate.py` | ask the teacher for one poem per task (holds the teacher prompts) | `ask`, `main` |
+| `distill/ollama_pool.sh` | start, check and stop one Ollama server per GPU | — |
+| `distill/templates.py` | the 23 request phrasings for the student | `render`, `sample_train_template`, `heldout_template_ids` |
+| `train/filter_data.py` | rule-based filtering and the split by topic | `reason_to_drop`, `main` |
+| `train/poem_checks.py` | line counts, rhyme, repetition and topic checks | `line_count_ok`, `rhyme_pairs`, `rhyme_score`, `repeat4`, `has_repeated_lines`, `mentions_topic` |
+| `train/sft.py` | supervised fine-tuning, loss on the poem and EOS only | `PoemDataset`, `collate`, `main` |
+| `train/grpo.py` | GRPO with rule-based rewards | `build_dataset`, `make_rewards`, `main` |
+| `train/evaluate.py` | automatic evaluation on held-out topics, other categories and held-out phrasings | `build_prompts`, `generate`, `summarize`, `main` |
+| `train/pipeline.sh` | filter, SFT, evaluation, GRPO and the summary table in one run | — |
+| `poem.py` | write poems with any trained model | `load`, `build_prompt`, `write`, `main` |
+
+All prompts are collected in [`prompts.txt`](prompts.txt).
+
+## Commands
+
+Set up the environment (see [`requirements.txt`](requirements.txt)):
+
+```bash
+conda create -n nectar python=3.11 -y && conda activate nectar
+pip install -r requirements.txt
+python -c "import nltk; nltk.download('wordnet')"
+```
+
+**1. Build the dataset with the teacher** (needs Ollama and `qwen3.8:27b`; about 8.5 hours on 8 GPUs):
+
+```bash
+python distill/wordnet_topics.py --categories noun.feeling noun.animal noun.plant noun.body noun.food \
+    noun.object noun.phenomenon noun.time noun.location
+python distill/build_tasks.py
+bash distill/ollama_pool.sh start
+python distill/generate.py --tasks distill/tasks.jsonl --out distill/poems/poems.jsonl \
+    --hosts "$(bash distill/ollama_pool.sh hosts)" --per_host 16
+bash distill/ollama_pool.sh stop
+```
+
+**2. Train and evaluate.** `bash train/pipeline.sh` runs all of the steps below in order. The commands assume 8 GPUs.
+
+```bash
+# filter the teacher poems and split them by topic
+python train/filter_data.py --poems distill/poems/poems.jsonl --out data/sft
+
+# baseline: untrained Pythia-1.4B, evaluation only
+python train/evaluate.py --model EleutherAI/pythia-1.4b --data data/sft --out runs/base_1.4b/eval
+
+# SFT Pythia-410M
+torchrun --nproc_per_node 8 train/sft.py --model EleutherAI/pythia-410m --data data/sft \
+    --out runs/sft_410m --lr 3e-5 --epochs 2 --per_device_bs 8 --global_bs 64
+python train/evaluate.py --model runs/sft_410m --data data/sft --out runs/sft_410m/eval
+
+# SFT Pythia-1.4B
+torchrun --nproc_per_node 8 train/sft.py --model EleutherAI/pythia-1.4b --data data/sft \
+    --out runs/sft_1.4b --lr 2e-5 --epochs 2 --per_device_bs 8 --global_bs 64 --grad_ckpt
+python train/evaluate.py --model runs/sft_1.4b --data data/sft --out runs/sft_1.4b/eval
+
+# GRPO on the SFT 1.4B model
+accelerate launch --num_processes 8 train/grpo.py --model runs/sft_1.4b --data data/sft \
+    --out runs/grpo_1.4b --max_steps 1000 --per_device_bs 8 --num_generations 8
+python train/evaluate.py --model runs/grpo_1.4b --data data/sft --out runs/grpo_1.4b/eval
+```
+
+The results table is written to `runs/summary.md`.
+
+## Requirements
+
+Versions used for the reported runs:
+
+| Software | Version |
+|---|---|
+| Python | 3.11.18 |
+| PyTorch | 2.15.0 (CUDA 13.2) |
+| Transformers | 5.23.0 |
+| TRL | 1.19.0 |
+| Accelerate | 1.16.0 |
+| Datasets | 5.2.0 |
+| NLTK | 3.10.4 |
+| pronouncing | 0.3.0 |
+| wordfreq | 3.1.1 |
+| Ollama | 0.34.3 |
+
+Hardware: one server with 8 × NVIDIA RTX A6000 (48 GB each).
+
 ## Layout
 
 | Path | Contents |
